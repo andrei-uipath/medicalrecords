@@ -1,0 +1,41 @@
+# Medical Records System Configuration
+
+# Ollama Configuration
+ollama:
+  base_url: "http://localhost:11434"
+  model: "llama3.2:latest"  # Default model, can be changed
+  temperature: 0.1  # Low temperature for factual medical queries
+  max_tokens: 2048
+
+# Vector Database Configuration
+vector_db:
+  persist_directory: "./data/vector_db"
+  collection_name: "medical_records"
+  chunk_size: 1000
+  chunk_overlap: 200
+  embedding_model: "all-MiniLM-L6-v2"  # Sentence transformer model
+
+# Document Processing
+document_processing:
+  supported_formats: ["pdf", "docx", "txt"]
+  extract_metadata: true
+  ocr_enabled: false  # Set to true if you need OCR for scanned documents
+  
+# Medical Data Processing
+medical:
+  extract_dates: true
+  extract_medications: true
+  extract_diagnoses: true
+  extract_symptoms: true
+  patient_matching: true
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "./logs/medical_rag.log"
+  
+# Privacy Settings
+privacy:
+  encrypt_documents: false  # Set to true for additional encryption
+  anonymize_logs: true
+  retention_days: 0  # 0 means keep forever, set number for auto-deletion

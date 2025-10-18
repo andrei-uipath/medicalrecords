@@ -1,0 +1,6 @@
+@echo off
+echo Activating virtual environment...
+call venv\Scripts\activate.bat
+echo Starting Medical Records RAG System...
+set PYTHONIOENCODING=utf-8
+python src\cli.py %*
